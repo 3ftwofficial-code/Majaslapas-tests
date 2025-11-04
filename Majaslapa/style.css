@@ -1,0 +1,581 @@
+/* Google Fonts — Inter un Space Grotesk */
+
+/* Navigācija */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Krāsu palete (rozā / purpura tēma) */
+  --color-background: #0f0810;          /* tumšs violets / rozā tonis */
+  --color-surface: #201124;             /* virsmas tumšāks tonis */
+  --color-surface-elevated: #2a1220;
+  --color-primary: #ff6fa3;             /* primārais rozā tonis */
+  --color-primary-hover: #ff4d87;       /* hover tonis */
+  --color-accent: #ff9ac2;              /* viegls akcenta rozā */
+  --color-text-primary: #fff8fb;        /* gaišs teksts */
+  --color-text-secondary: #f4c6d8;      /* blāvs rozā tekstam */
+  --color-text-muted: #c9a3b6;
+  --color-border: #3b2230;
+
+  /* Tipogrāfija */
+  --font-heading: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+
+  /* Attālumi */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 3rem;
+  --spacing-2xl: 4rem;
+
+  /* Rādiuss */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* Galvene */
+.navbar {
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--spacing-sm) 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(10px);
+  background-color: rgba(26, 26, 36, 0.8);
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: var(--spacing-lg);
+}
+
+.nav-link {
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+  position: relative;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--color-primary);
+}
+
+.nav-link.active::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--color-primary);
+}
+
+/* Varbūtība */
+.hero {
+  padding: var(--spacing-2xl) var(--spacing-md);
+  text-align: center;
+  background: linear-gradient(135deg, var(--color-surface) 0%, var(--color-background) 100%);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.hero-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.hero-title {
+  font-family: var(--font-heading);
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin-bottom: var(--spacing-md);
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-subtitle {
+  font-size: 1.25rem;
+  color: var(--color-text-secondary);
+}
+
+/* Galvenais saturs */
+.main-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--spacing-2xl) var(--spacing-md);
+}
+
+.example-section {
+  margin-bottom: var(--spacing-2xl);
+}
+
+.example-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-xl);
+  align-items: center;
+  background-color: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-xl);
+  border: 1px solid var(--color-border);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.example-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(99, 102, 241, 0.1);
+}
+
+.example-card.reverse {
+  grid-template-columns: 1fr 1fr;
+}
+
+.example-card.reverse .example-image {
+  order: 2;
+}
+
+.example-card.reverse .example-content {
+  order: 1;
+}
+
+.example-image {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.example-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+.example-content {
+  padding: var(--spacing-md);
+}
+
+.example-title {
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  color: var(--color-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--spacing-xs);
+}
+
+.example-subtitle {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: var(--spacing-md);
+  color: var(--color-text-primary);
+}
+
+.example-text {
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-md);
+  line-height: 1.7;
+}
+
+.example-link {
+  display: inline-block;
+  color: var(--color-primary);
+  text-decoration: none;
+  font-weight: 500;
+  margin-bottom: var(--spacing-md);
+  transition: color 0.3s ease;
+}
+
+.example-link:hover {
+  color: var(--color-accent);
+}
+
+.example-button {
+  background-color: var(--color-primary);
+  color: var(--color-text-primary);
+  border: none;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.example-button:hover {
+  background-color: var(--color-primary-hover);
+  transform: translateY(-2px);
+}
+
+.example-button:active {
+  transform: translateY(0);
+}
+
+/* Par lapu (About Page) */
+.about-hero {
+  padding: var(--spacing-2xl) var(--spacing-md);
+  background: linear-gradient(135deg, var(--color-surface) 0%, var(--color-background) 100%);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.about-hero-content {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+}
+
+.about-title {
+  font-family: var(--font-heading);
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: var(--spacing-md);
+  color: var(--color-text-primary);
+}
+
+.about-subtitle {
+  font-size: 1.25rem;
+  color: var(--color-text-secondary);
+}
+
+.team-image-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+}
+
+.team-image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.about-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--spacing-2xl) var(--spacing-md);
+}
+
+.team-intro {
+  text-align: center;
+  margin-bottom: var(--spacing-2xl);
+}
+
+.section-title {
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: var(--spacing-md);
+  color: var(--color-text-primary);
+}
+
+.team-description {
+  max-width: 800px;
+  margin: 0 auto;
+  font-size: 1.125rem;
+  color: var(--color-text-secondary);
+  line-height: 1.8;
+}
+
+.team-members {
+  margin-top: var(--spacing-2xl);
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--spacing-xl);
+  margin-top: var(--spacing-xl);
+}
+
+.team-member-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-xl);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.team-member-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(99, 102, 241, 0.1);
+}
+
+.member-name {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: var(--spacing-xs);
+  color: var(--color-text-primary);
+}
+
+.member-role {
+  color: var(--color-accent);
+  font-weight: 600;
+  margin-bottom: var(--spacing-md);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.member-bio {
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-md);
+  line-height: 1.7;
+}
+
+.member-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--color-border);
+}
+
+.member-detail {
+  display: flex;
+  justify-content: space-between;
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+}
+
+.detail-label {
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.detail-value {
+  color: var(--color-text-primary);
+}
+
+/* Kājene (Footer) */
+.footer {
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  padding: var(--spacing-lg) var(--spacing-md);
+  margin-top: var(--spacing-2xl);
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.team-member {
+            margin: 20px;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            text-align: center;
+        }
+.member-image 
+{
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+          }
+
+/* Tēmu kartes izskats (index.html) */
+.topic-card {
+  margin-bottom: 1rem;
+  color: var(--color-text-secondary);
+}
+
+.topic-card h4 {
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  color: var(--color-text-primary);
+  margin: 0.5rem 0;
+}
+
+.topic-card p {
+  margin-bottom: 0.75rem;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+/* Skaista saite (saite izskatam) */
+.topic-card a {
+  /* inline, subtle, no button background */
+  color: var(--color-accent);
+  font-weight: 600;
+  text-decoration: none;
+  position: relative;
+  padding-bottom: 2px;
+  transition: color 0.18s ease;
+}
+
+/* animēta gradientu apakšsvītra */
+.topic-card a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 0;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-primary-hover));
+  transition: width 0.22s ease;
+  border-radius: 2px;
+}
+
+.topic-card a:hover,
+.topic-card a:focus {
+  color: var(--color-primary-hover);
+}
+
+.topic-card a:hover::after,
+.topic-card a:focus::after {
+  width: 100%;
+}
+
+/* Nodrošina, ka tēmu attēli ir vienāda izmēra un netiek izstiepti */
+.topic-card img {
+  width: 100%;
+  height: 220px;        /* vienāda augstuma */
+  object-fit: cover;    /* sagriezt, lai aizpildītu bez deformācijas */
+  border-radius: 6px;
+  display: block;
+}
+
+/* Nedaudz mazākas bildes šaurās ekrānos */
+@media (max-width: 480px) {
+  .topic-card img {
+    height: 150px;
+  }
+}
+
+/* Adaptīvais dizains */
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2.5rem;
+  }
+
+  .example-card,
+  .example-card.reverse {
+    grid-template-columns: 1fr;
+  }
+
+  .example-card.reverse .example-image,
+  .example-card.reverse .example-content {
+    order: initial;
+  }
+
+  .nav-menu {
+    gap: var(--spacing-md);
+  }
+
+  .about-title {
+    font-size: 2rem;
+  }
+
+  .section-title {
+    font-size: 2rem;
+  }
+
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+
+ .content-grid {
+            display: grid;
+            gap: 28px;
+            margin: 0 auto;
+            max-width: 1200px;
+            padding: 0 16px;
+        }
+        /* stacked by default (mobile) */
+        .content-grid {
+            grid-template-columns: 1fr;
+        }
+
+        /* Vizualizāciju režģis: divas diagrammas blakus plašākos ekrānos, sakrautas šaurākos ekrānos */
+        .viz-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+            max-width: 980px;
+            margin: 0 auto;
+            align-items: start;
+            padding: 0 12px;
+        }
+
+        .viz-card {
+            padding: 12px;
+            border: 1px solid #e8e8e8;
+            border-radius: 8px;
+            background: transparent;
+            text-align: center;
+        }
+        .viz-card h3 { margin: 8px 0; }
+        .viz-desc { font-size: 0.95rem; color: #444; margin: 0 0 10px; }
+
+        /* Izmantojiet kvadrātveida ietvaru, lai diagrammas būtu vienāda izmēra un netiktu izstieptas */
+        .canvas-wrap {
+            width: 100%;
+            aspect-ratio: 1 / 1; /* kvadrāts */
+            max-width: 100%;
+            display: block;
+            margin: 0 auto;
+        }
+        .canvas-wrap canvas {
+            width: 100% !important;
+            height: 100% !important;
+            display: block;
+        }
+
+        /* blakus esošās diagrammas vidējiem+ ekrāniem */
+        @media (min-width: 760px) {
+            .viz-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* opcionalais pielāgojums ļoti plašiem ekrāniem */
+        @media (min-width: 1400px) {
+            .content-grid { max-width: 1400px; grid-template-columns: 1fr 480px; }
+        }
